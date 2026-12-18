@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><style>
+.title{font:bold 30px Arial;fill:#172033}.head{font:bold 21px Arial;fill:#172033}.txt{font:17px Arial;fill:#243247}.small{font:14px Arial;fill:#475467}
+.node{fill:#f8fafc;stroke:#334155;stroke-width:2;rx:12}.mcu{fill:#e0f2fe;stroke:#0369a1;stroke-width:2;rx:8}.phy{fill:#fef3c7;stroke:#b45309;stroke-width:2;rx:8}
+.canH{stroke:#c2410c;stroke-width:5}.canL{stroke:#2563eb;stroke-width:5}.sig{stroke:#475569;stroke-width:2.5;fill:none}.aux{stroke:#16a34a;stroke-width:2.5;fill:none}
+</style></defs>
+<rect width="1600" height="900" fill="white"/>
+<text x="55" y="52" class="title">CAN Distributed Control Network — Reference Wiring Schematic</text>
+<text x="55" y="82" class="small">Concept design for the improved portfolio build • CAN 100 kbit/s • 5 V PIC logic</text>
+
+<!-- five node panels -->
+<g>
+<rect x="45" y="130" width="275" height="270" class="node"/>
+<text x="65" y="165" class="head">NODE1 — Motor</text>
+<rect x="65" y="190" width="125" height="85" class="mcu"/>
+<text x="80" y="225" class="txt">PIC18F2580</text><text x="91" y="250" class="small">ECAN</text>
+<rect x="210" y="190" width="90" height="85" class="phy"/>
+<text x="220" y="225" class="txt">MCP2562</text><text x="226" y="250" class="small">PHY</text>
+<path d="M190 215 H210 M190 250 H210" class="sig"/>
+<text x="65" y="315" class="txt">RB2 CANTX → TXD</text><text x="65" y="342" class="txt">RB3 CANRX ← RXD</text>
+<text x="65" y="375" class="small">3 synthetic frames / 100 ms</text>
+
+<rect x="355" y="130" width="275" height="270" class="node"/>
+<text x="375" y="165" class="head">NODE2 — PT100</text>
+<rect x="375" y="190" width="125" height="85" class="mcu"/>
+<text x="390" y="225" class="txt">PIC18F2580</text><text x="401" y="250" class="small">SPI</text>
+<rect x="520" y="190" width="90" height="85" class="phy"/>
+<text x="528" y="225" class="txt">MCP2562</text><text x="536" y="250" class="small">CAN PHY</text>
+<path d="M500 215 H520 M500 250 H520" class="sig"/>
+<text x="375" y="315" class="txt">MAX31865 over SPI</text><text x="375" y="342" class="txt">3-wire PT100, RREF 430 Ω</text>
+<text x="375" y="375" class="small">ID 0x321 • 2 Hz temperature</text>
+
+<rect x="665" y="130" width="275" height="270" class="node"/>
+<text x="685" y="165" class="head">NODE3 — Fan</text>
+<rect x="685" y="190" width="125" height="85" class="mcu"/>
+<text x="700" y="225" class="txt">PIC18F2580</text><text x="711" y="250" class="small">ECAN</text>
+<rect x="830" y="190" width="90" height="85" class="phy"/>
+<text x="838" y="225" class="txt">MCP2562</text><text x="846" y="250" class="small">CAN PHY</text>
+<path d="M810 215 H830 M810 250 H830" class="sig"/>
+<text x="685" y="315" class="txt">RC2 → MOSFET gate</text><text x="685" y="342" class="txt">Fan: 30 °C ON / 28 °C OFF</text>
+<text x="685" y="375" class="small">External fan supply + flyback</text>
+
+<rect x="975" y="130" width="275" height="270" class="node"/>
+<text x="995" y="165" class="head">NODE4 — LEDs</text>
+<rect x="995" y="190" width="125" height="85" class="mcu"/>
+<text x="1010" y="225" class="txt">PIC18F2580</text><text x="1021" y="250" class="small">ECAN</text>
+<rect x="1140" y="190" width="90" height="85" class="phy"/>
+<text x="1148" y="225" class="txt">MCP2562</text><text x="1156" y="250" class="small">CAN PHY</text>
+<path d="M1120 215 H1140 M1120 250 H1140" class="sig"/>
+<text x="995" y="315" class="txt">RA0 / RA1 → LED + 1 kΩ</text>
+<text x="995" y="342" class="txt">ID 0x304 command consumer</text>
+<text x="995" y="375" class="small">FF FF = LED0 • AA AA = LED1</text>
+
+<rect x="1285" y="130" width="270" height="270" class="node"/>
+<text x="1305" y="165" class="head">Monitor gateway</text>
+<rect x="1305" y="190" width="115" height="85" class="mcu"/>
+<text x="1315" y="225" class="txt">PIC18F2580</text><text x="1335" y="250" class="small">CAN + UART</text>
+<rect x="1435" y="190" width="100" height="85" class="phy"/>
+<text x="1443" y="225" class="txt">MCP2562</text><text x="1450" y="250" class="small">CAN PHY</text>
+<path d="M1420 215 H1435 M1420 250 H1435" class="sig"/>
+<text x="1305" y="315" class="txt">RC6/TX → Mega RX1 pin 19</text>
+<text x="1305" y="342" class="txt">9600 baud, common GND</text>
+<text x="1305" y="375" class="small">RA0 gateway activity LED</text>
+</g>
+
+<!-- bus two conductors -->
+<text x="55" y="465" class="head">Shared CAN trunk — linear twisted pair</text>
+<line x1="70" y1="525" x2="1530" y2="525" class="canH"/>
+<line x1="70" y1="565" x2="1530" y2="565" class="canL"/>
+<text x="80" y="510" class="small">CANH</text><text x="80" y="590" class="small">CANL</text>
+<!-- taps -->
+<g class="sig">
+<path d="M255 400 V525 M255 400 V565"/>
+<path d="M565 400 V525 M565 400 V565"/>
+<path d="M875 400 V525 M875 400 V565"/>
+<path d="M1185 400 V525 M1185 400 V565"/>
+<path d="M1420 400 V525 M1420 400 V565"/>
+</g>
+<!-- end terminators -->
+<rect x="45" y="515" width="50" height="60" fill="white" stroke="#111827" stroke-width="2"/>
+<text x="48" y="550" class="small">120Ω</text>
+<rect x="1505" y="515" width="50" height="60" fill="white" stroke="#111827" stroke-width="2"/>
+<text x="1508" y="550" class="small">120Ω</text>
+<text x="420" y="620" class="txt">120 Ω only at the two physical ends • short stubs • common reference ground</text>
+
+<!-- gateway serial -->
+<rect x="955" y="680" width="250" height="135" class="node"/>
+<text x="980" y="715" class="head">Arduino Mega 2560</text>
+<text x="980" y="750" class="txt">RX1 pin 19 ← PIC RC6/TX</text>
+<text x="980" y="780" class="txt">USB Serial → PC terminal</text>
+<path d="M1420 400 V650 H1080 V680" class="aux"/>
+<text x="1120" y="645" class="small">UART 9600, 8-N-1</text>
+
+<!-- notes -->
+<rect x="55" y="680" width="820" height="135" class="node"/>
+<text x="80" y="715" class="head">Power / transceiver notes</text>
+<text x="80" y="750" class="txt">MCP2562: VDD=+5 V, VIO=+5 V, VSS=GND, STBY=GND</text>
+<text x="80" y="780" class="txt">TXD←PIC CANTX • RXD→PIC CANRX • 100 nF at VDD and VIO</text>
+<text x="80" y="805" class="small">Use suitable TVS protection and regulated supplies; do not power fan from PIC rail.</text>
+<text x="1250" y="740" class="small">NODE2 SPI:</text>
+<text x="1250" y="765" class="small">RC3 SCK, RC4 SDI,</text>
+<text x="1250" y="790" class="small">RC5 SDO, RA2 CS</text>
+</svg>

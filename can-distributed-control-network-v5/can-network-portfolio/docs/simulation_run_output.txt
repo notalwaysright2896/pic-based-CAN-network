@@ -1,0 +1,12 @@
+python3 tests/simulation/check_can_timing.py
+FOSC=16.0 MHz, TQ=0.50 us, total=20 TQ
+Nominal bitrate=100.0 kbit/s, sample point=70.0%
+PASS: configured nominal CAN bit timing arithmetic
+./build/test_can_network
+CAN integration simulation: NODE1 motor telemetry + NODE2 PT100 -> NODE3 fan + UART monitor
+PASS: NODE1 publishes 3 periodic motor telemetry frames per 100 ms cycle (synthetic values).
+PASS: NODE2 PT100 -> NODE3 fan ID/DLC filtering and 30/28 C hysteresis.
+PASS: UART full-payload framing and checksum error rejection.
+PASS: NODE4 LED command ON/OFF payload handling.
+PASS: 10 telemetry cycles, 30 NODE1 CAN frames, 6 PT100/fan scenarios.
+NOTE: host-side functional simulation; no ECAN registers/transceiver/electrical ACK modeled.
